@@ -1,33 +1,28 @@
-# App gợi ý phim (Streamlit + MovieLens + TMDB + SQLite)
+# Film recommendation (Streamlit + MovieLens + TMDB + SQLite)
 
-## Chạy
-Mở thư mục này bằng VS Code, rồi trong Terminal:
-
++ Running process
+Open with VScode, then in terminal: 
     pip install -r requirements.txt
     python download_data.py
     python fetch_tmdb.py
     streamlit run app.py
 
-Trên macOS/Linux dùng `python3`. F5 cũng chạy được app.
+In macOS/Linux use `python3`. or you can just F5 app.
++ Key TMDB
+1. Sign at https://www.themoviedb.org , go to Settings > API to get key.
+2. Create file `tmdb_key.txt` next to `app.py`, Ctrl C + Ctrl V the key (but dont post it in GitHub tbh).
 
-## Khóa TMDB
-1. Đăng ký tại https://www.themoviedb.org , vào Settings > API để xin khóa.
-2. Tạo file `tmdb_key.txt` cạnh `app.py`, dán khóa vào (không đưa file này lên GitHub).
+U can leave `fetch_tmdb.py` and app still running, but it wont have poster, description and the filter stuff.
 
-Bỏ qua `fetch_tmdb.py` app vẫn chạy, nhưng không có poster, mô tả và bộ lọc thời lượng.
-
-## Dữ liệu
-- MovieLens ml-latest-small: 9.742 phim, 100.836 lượt chấm, cập nhật 9/2018, chỉ có phim điện ảnh
-  (không có phim bộ). Dùng cho mục đích nghiên cứu, học tập; trích dẫn:
++ Database
+- MovieLens ml-latest-small: 9.742 films, 100.836 rating count, update 9/2018, only feature films (will continue to update data)
+  (No TV series). Use for learning and studying 
   Harper & Konstan (2015), ACM TiiS 5(4). https://doi.org/10.1145/2827872
-- TMDB: poster, mô tả, năm, thời lượng, điểm. Miễn phí cho mục đích phi thương mại, cần ghi nguồn
-  (thêm logo TMDB vào mục "Nguồn dữ liệu" trước khi công bố app).
-- `data/app.db` (SQLite): yêu thích, đã xem, số sao và bộ đệm TMDB.
+- TMDB: poster, describe, years, times, points. Free for educated
+- `data/app.db` (SQLite): fav movies, watched, stars rating.
 
-## Thuật toán
-- Phim tương tự = 0,6 x lọc cộng tác (cosine giữa các phim theo điểm đã trừ trung bình người dùng,
-  giảm trọng số khi ít người chấm chung) + 0,4 x nội dung (TF-IDF thể loại và tag).
-- Dành cho bạn = tổng độ tương tự với các phim bạn đã tương tác, có trọng số theo sao/yêu thích/đã xem.
-- Dữ liệu TMDB không tham gia tính gợi ý, chỉ để hiển thị và lọc (điều khoản TMDB giới hạn
-  việc dùng cho machine learning).
-- Trọng số do tự chọn, chưa đánh giá độ chính xác.
+Algorithm
+- Similar movies = 0.6 × collaborative filtering (cosine similarity between movies based on user-mean-centered ratings, with down-weighting for cases with few common raters) + 0.4 × content-based filtering (TF-IDF of genres and tags).
+- Recommended for you = the sum of similarity scores relative to movies you have interacted with, weighted by your ratings (stars), favorites, or view history.
+- TMDB data is not used for recommendation calculations; it is used solely for display and filtering purposes (as TMDB’s terms of service restrict its use for machine learning).
+- The weights were chosen empirically; their accuracy has not yet been evaluated.
